@@ -8,13 +8,6 @@ const nav=$(".nav"),bg=$(".nav__burger"),abre=v=>{nav.classList.toggle("open",v)
 bg.onclick=()=>abre(!nav.classList.contains("open"));$$(".nav__mobile a").forEach(a=>a.onclick=()=>abre(false));
 // o pingo quica de novo com o mouse ou o toque
 const lg=$(".topo__l"),pin=$(".pin"),t0=performance.now(),quica=()=>{if(performance.now()-t0<3400||pin.classList.contains("de-novo"))return;pin.classList.add("de-novo");setTimeout(()=>pin.classList.remove("de-novo"),820)};lg.onpointerenter=quica;lg.onclick=quica;
-// o pingo pula de coluna em coluna
-const col=$$(".col"),bola=$(".bola"),meio=c=>c.offsetLeft+c.offsetWidth/2;let at=col[0];
-const poe=()=>{bola.style.transform=`translateX(${meio(at)}px)`};
-const vai=c=>{const a=meio(at),b=meio(c),h=Math.min(100,46+Math.abs(b-a)*.12);at=c;col.forEach(x=>x.setAttribute("aria-pressed",x==c));poe();
-if(!calmo)bola.animate([{transform:`translate(${a}px,0) scale(1.150,.8)`,easing:"cubic-bezier(.2,.6,.5,1)"},{transform:`translate(${(a+b)/2}px,${-h}px) scale(.96,1.050)`,offset:.45,easing:"cubic-bezier(.5,0,.8,.5)"},{transform:`translate(${b}px,0) scale(.96,1.060)`,offset:.75},{transform:`translate(${b}px,8px) scale(1.220,.72)`,offset:.84,easing:"ease-out"},{transform:`translate(${b}px,0)`}],{duration:620});
-$("[data-esc]").textContent=c.textContent;liga($("[data-envia]"),`Olá! Vi o site da Prime Fisic e quero saber sobre ${c.dataset.m}. Como faço para começar?`)};
-col.forEach(c=>c.onclick=()=>vai(c));vai(at);addEventListener("resize",poe);document.fonts?.ready.then(poe);
 // horário de Itajubá
 const S=[5.5,22],H={0:null,1:S,2:S,3:S,4:S,5:S,6:[8,12]},N=["domingo","segunda","terça","quarta","quinta","sexta","sábado"],f=h=>(h|0)+"h"+(h%1?"30":"");
 const hora=()=>{const p=Object.fromEntries(new Intl.DateTimeFormat("en-US",{timeZone:"America/Sao_Paulo",weekday:"short",hour:"numeric",minute:"numeric",hourCycle:"h23"}).formatToParts(new Date()).map(x=>[x.type,x.value]));
